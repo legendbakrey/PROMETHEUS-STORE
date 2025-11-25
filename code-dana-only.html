@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Rank Server PROMETHEUS</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+        header { background-color: #333; color: white; text-align: center; padding: 20px; }
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .rank { margin-bottom: 20px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        .rank h3 { margin: 0; }
+        .rank p { margin: 5px 0; }
+        button { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        form { margin-top: 20px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Store Rank Server PROMETHEUS</h1>
+        <p>Beli rank untuk pengalaman bermain yang lebih baik di server kami!</p>
+    </header>
+
+    <div class="container">
+        <h2>Daftar Rank Tersedia</h2>
+        <div class="rank">
+            <h3>VIP - Rp 20.000</h3>
+            <p>Keuntungan: Akses ke area VIP, 2x XP, dan perintah khusus.</p>
+            <button onclick="selectRank('VIP', 20000)">Pilih Rank</button>
+        </div>
+        <div class="rank">
+            <h3>Pro - Rp 40.000</h3>
+            <p>Keuntungan: Semua fitur VIP + fly mode, teleport, dan prioritas queue.</p>
+            <button onclick="selectRank('Pro', 40000)">Pilih Rank</button>
+        </div>
+        <div class="rank">
+            <h3>MVP - Rp 60.000</h3>
+            <p>Keuntungan: Semua fitur Pro + custom skin, unlimited homes, dan akses event eksklusif.</p>
+            <button onclick="selectRank('MVP', 60000)">Pilih Rank</button>
+        </div>
+        <div class="rank">
+            <h3>Elite - Rp 90.000</h3>
+            <p>Keuntungan: Semua fitur MVP + VIP perks tambahan dan bonus harian.</p>
+            <button onclick="selectRank('Elite', 90000)">Pilih Rank</button>
+        </div>
+        <div class="rank">
+            <h3>Mythic - Rp 150.000</h3>
+            <p>Keuntungan: Semua fitur Elite + akses ke dunia khusus dan item langka.</p>
+            <button onclick="selectRank('Mythic', 150000)">Pilih Rank</button>
+        </div>
+        <div class="rank">
+            <h3>Legend - Rp 200.000</h3>
+            <p>Keuntungan: Semua fitur Mythic + status legenda, custom title, dan prioritas tertinggi.</p>
+            <button onclick="selectRank('Legend', 200000)">Pilih Rank</button>
+        </div>
+
+        <h2>Form Pembelian</h2>
+        <form id="purchaseForm" action="#" method="post">
+            <label for="username">Username Minecraft:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="selectedRank">Rank yang Dipilih:</label>
+            <input type="text" id="selectedRank" name="rank" readonly>
+
+            <input type="hidden" id="paymentMethod" value="dana">
+
+            <button type="submit">Bayar Sekarang</button>
+        </form>
+    </div>
+
+    <script>
+        let selectedRank = '';
+        let selectedPrice = 0;
+
+        function selectRank(rank, price) {
+            selectedRank = rank;
+            selectedPrice = price;
+            document.getElementById('selectedRank').value = rank + ' - Rp ' + price.toLocaleString('id-ID');
+        }
+
+        document.getElementById('purchaseForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!selectedRank) {
+                alert('Pilih rank terlebih dahulu!');
+                return;
+            }
+            alert('Mengalihkan ke pembayaran DANA...');
+            window.location.href = "https://link.dana.id/qr/PHONE:6282136380461";
+        });
+    </script>
+</body>
+</html>
